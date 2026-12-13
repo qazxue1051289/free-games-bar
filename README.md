@@ -1,5 +1,13 @@
 # Free Games · 免费游戏
 
+## 中文
+
+菜单栏免费游戏：Epic 每周免费、Steam 限免、GOG 赠送游戏一处看全，带原价和领取截止时间；24 小时内截止的标红并弹提醒，底部还有 Epic 即将免费预告。每 6 小时自动更新，无需账号和 Key。只提醒不自动领取，点击游戏打开领取页。
+
+**用法**：下载 `free-games.bar` 双击安装，或在 Awesome.Metrix.Bar 里安装。看到想领的点游戏名，登录商店点领取即可。
+
+## English
+
 A [Metrix.Bar](https://metrix.bar/) menu-bar dashboard for free games you
 can keep: Epic weekly freebies, Steam limited-time freebies and GOG
 giveaways, with claim deadlines so you never miss one.
