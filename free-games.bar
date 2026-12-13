@@ -1,0 +1,238 @@
+<bar protocol-version="0" version="1.0.0" id="free-games" title="Free Games · 免费游戏"
+     category="gaming" description="Free games you can keep, right in your menu bar: Epic weekly freebies from the official Epic store feed, plus Steam and GOG giveaways via the GamerPower API. Shows each game's store, original price and claim deadline; games ending within 24 hours are highlighted. Click a game to open its claim page. Refreshes every 6 hours, no account or key needed. 免费游戏看板：菜单栏看 Epic 每周免费游戏（官方接口）和 Steam、GOG 限免（GamerPower 接口），显示商店、原价和领取截止时间，24 小时内截止的高亮提醒，点击直达领取页。每 6 小时刷新，不用账号不用 Key。"
+     license="MIT" refresh="6h" material="glass"
+     icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0MzQUVEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGxpbmUgeDE9IjYiIHkxPSIxMiIgeDI9IjEwIiB5Mj0iMTIiLz48bGluZSB4MT0iOCIgeTE9IjEwIiB4Mj0iOCIgeTI9IjE0Ii8+PGxpbmUgeDE9IjE1IiB5MT0iMTMiIHgyPSIxNS4wMSIgeTI9IjEzIi8+PGxpbmUgeDE9IjE4IiB5MT0iMTEiIHgyPSIxOC4wMSIgeTI9IjExIi8+PHBhdGggZD0iTTE3LjMyIDVINi42OGE0IDQgMCAwIDAtMy45NzggMy41OWMtLjAwNi4wNTItLjAxLjEwMS0uMDE3LjE1MkMyLjYwNCA5LjQxNiAyIDE0LjQ1NiAyIDE2YTMgMyAwIDAgMCAzIDNjMSAwIDEuNS0uNSAyLTFsMS40MTQtMS40MTRBMiAyIDAgMCAxIDkuODI4IDE2aDQuMzQ0YTIgMiAwIDAgMSAxLjQxNC41ODZMMTcgMThjLjUuNSAxIDEgMiAxYTMgMyAwIDAgMCAzLTNjMC0xLjU0NS0uNjA0LTYuNTg0LS42ODUtNy4yNTgtLjAwNy0uMDUtLjAxMS0uMDE3LS4xNTFBNCA0IDAgMCAwIDE3LjMyIDV6Ii8+PC9zdmc+">
+  <permissions>
+    <network origin="https://store-site-backend-static.ak.epicgames.com" />
+    <network origin="https://www.gamerpower.com" />
+  </permissions>
+  <docs><![CDATA[Free Games · 免费游戏 — never miss a free game you get to keep.
+
+The menu bar shows how many free games are claimable right now, e.g.
+"免费游戏 6", and warns when one ends within 24 hours. The panel lists
+each game with its store (Epic / Steam / GOG), original price and claim
+deadline. Click a game to open its claim page in your browser and claim
+it on the store — this dashboard only reminds, it never logs in or
+claims for you.
+
+Sources: Epic weekly freebies come from the official Epic Games Store
+free-games feed; Steam and GOG giveaways come from the free GamerPower
+API. Refreshes every 6 hours; tap 刷新 to check now. No account, no key.
+
+Notes:
+- Deadlines are shown in your local time. A game with no listed end
+  date shows 截止未公布.
+- Steam entries are usually limited-time "free to keep" offers or key
+  giveaways; check the claim page for the exact terms.
+- Availability can vary by region; the store page is the final word.]]></docs>
+  <script apis="match-media localStorage"><![CDATA[
+// Free Games · 免费游戏 for Metrix.Bar. MIT License.
+// Epic weekly freebies: official Epic freeGamesPromotions feed.
+// Steam/GOG giveaways: GamerPower API (gamerpower.com/api).
+// Reminder only — claiming happens on the store page, no login here.
+
+const h = (type, props, ...children) =>
+  ({type, props: props || {}, children: children.flat().filter(c => c != null && c !== false && c !== "")});
+
+const STORE_KEY = "free-games:v1";
+const EPIC_API = "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=US&allowCountries=US";
+const GP_API = "https://www.gamerpower.com/api/giveaways?platform=";
+const DAY = 24 * 3600 * 1000;
+
+let store = null;
+function loadStore() {
+  if (store) return store;
+  try {
+    const data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (data && Array.isArray(data.games)) { store = data; return store; }
+  } catch {}
+  store = {games: [], upcoming: [], checkedAt: null, errors: []};
+  return store;
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
+}
+
+function cleanTitle(t) {
+  return (t || "").replace(/\s*\((Epic Games|Steam|GOG)\)\s*(Key\s*)?Giveaway\s*$/i, "").trim();
+}
+function normKey(storeName, title) {
+  return storeName + ":" + cleanTitle(title).toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+async function fetchEpic() {
+  const resp = await fetch(EPIC_API);
+  if (!resp.ok) throw new Error("Epic HTTP " + resp.status);
+  const data = await resp.json();
+  const elements = (((data || {}).data || {}).Catalog || {}).searchStore?.elements || [];
+  const games = [], upcoming = [];
+  for (const e of elements) {
+    const promo = e.promotions || {};
+    const current = (promo.promotionalOffers || []).flatMap(o => o.promotionalOffers || []);
+    const next = (promo.upcomingPromotionalOffers || []).flatMap(o => o.promotionalOffers || []);
+    const slug = typeof e.productSlug === "string" && e.productSlug
+      ? e.productSlug.replace(/\/home$/, "") : null;
+    const url = slug ? "https://store.epicgames.com/p/" + slug
+      : "https://store.epicgames.com/free-games";
+    const free = current.find(o => o.discountSetting && o.discountSetting.discountPercentage === 0);
+    if (free) {
+      games.push({store: "Epic", title: e.title, worth: null,
+        end: Date.parse(free.endDate) || null, url, key: normKey("Epic", e.title)});
+    } else if (next.length) {
+      upcoming.push({store: "Epic", title: e.title,
+        start: Date.parse(next[0].startDate) || null, url});
+    }
+  }
+  return {games, upcoming};
+}
+
+async function fetchGamerPower(platform, storeName) {
+  const resp = await fetch(GP_API + platform + "&type=game");
+  if (!resp.ok) throw new Error(storeName + " HTTP " + resp.status);
+  const data = await resp.json();
+  if (!Array.isArray(data)) return []; // status 0 = none active right now
+  return data.filter(g => g.status === "Active").map(g => ({
+    store: storeName,
+    title: cleanTitle(g.title),
+    worth: g.worth && g.worth !== "N/A" ? g.worth : null,
+    end: g.end_date && g.end_date !== "N/A"
+      ? Date.parse(g.end_date.replace(" ", "T") + "Z") || null : null,
+    url: g.open_giveaway_url || g.gamerpower_url,
+    key: normKey(storeName, g.title),
+  }));
+}
+
+let inFlight = false;
+async function run() {
+  if (inFlight) return;
+  inFlight = true;
+  const s = loadStore();
+  const errors = [];
+  const byKey = new Map();
+  let upcoming = [];
+  const jobs = [
+    ["Epic", async () => {
+      const r = await fetchEpic();
+      upcoming = r.upcoming;
+      return r.games;
+    }],
+    ["Steam", () => fetchGamerPower("steam", "Steam")],
+    ["GOG", () => fetchGamerPower("gog", "GOG")],
+    ["Epic 补充", () => fetchGamerPower("epic-games-store", "Epic")],
+  ];
+  for (const [name, fn] of jobs) {
+    try {
+      for (const g of await fn()) {
+        const old = byKey.get(g.key);
+        if (!old) byKey.set(g.key, g);
+        else { // merge: keep official Epic end time, fill worth/url gaps
+          if (!old.worth && g.worth) old.worth = g.worth;
+          if (!old.end && g.end) old.end = g.end;
+        }
+      }
+    } catch (e) {
+      errors.push(name + " 数据源失败");
+    }
+  }
+  const now = Date.now();
+  const games = [...byKey.values()]
+    .filter(g => !g.end || g.end > now)
+    .sort((a, b) => (a.end || Infinity) - (b.end || Infinity));
+  if (games.length || !s.games.length) s.games = games;
+  if (upcoming.length) s.upcoming = upcoming;
+  s.errors = errors;
+  s.checkedAt = now;
+  saveStore();
+  inFlight = false;
+  $metrix.invalidate();
+}
+
+function remainText(end) {
+  if (!end) return "截止未公布";
+  const ms = end - Date.now();
+  if (ms <= 0) return "已截止";
+  const hours = Math.floor(ms / 3600000);
+  if (hours < 1) return "剩不到 1 小时";
+  if (hours < 24) return "剩 " + hours + " 小时";
+  const days = Math.floor(hours / 24);
+  return "剩 " + days + " 天" + (hours % 24 ? " " + (hours % 24) + " 小时" : "");
+}
+function dateText(ts) {
+  if (!ts) return "";
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, "0");
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function localTime(ts) {
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, "0");
+  return pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+
+const text = (value, props) => h("Text", {fontSize: 12.5, ...props}, value);
+const caption = (value, props) => text(value, {fontSize: 11, textColor: "textMuted", ...props});
+const STORE_COLORS = {Epic: "#7C3AED", Steam: "#2563EB", GOG: "#9333EA"};
+
+function gameRow(g) {
+  const urgent = g.end && g.end - Date.now() < DAY;
+  const detail = [g.store, g.worth ? "原价 " + g.worth : null,
+    g.end ? dateText(g.end) + " 截止" : null].filter(Boolean).join(" · ");
+  return h("Row", {key: g.key, alignItems: "center", gap: 8, paddingY: 6, paddingX: 4,
+      radius: 6, fillWidth: true, hover: {background: "surfaceHover"},
+      tooltip: "点击打开领取页：" + g.url,
+      onClick: () => { $metrix.openURL(g.url); }},
+    h("Box", {width: 8, height: 8, radius: 4, shrink: 0,
+      background: urgent ? "#DC2626" : (STORE_COLORS[g.store] || "#8E8E93")}),
+    h("Column", {grow: 1, basis: 0, minWidth: 0, gap: 2},
+      text(g.title, {fontWeight: 600}),
+      caption(detail)),
+    text(remainText(g.end), {fontWeight: 600, fontFeatures: "tnum",
+      ...(urgent ? {textColor: "danger"} : {})}));
+}
+
+export default {
+  async scheduled(env) {
+    await Promise.race([run(), new Promise(r => setTimeout(r, 30000))]);
+  },
+
+  render(env) {
+    const s = loadStore();
+    if (!s.checkedAt && !inFlight) setTimeout(() => { void run(); }, 0);
+    const now = Date.now();
+    const urgent = s.games.filter(g => g.end && g.end - now < DAY);
+    const trayTitle = "免费游戏 " + s.games.length;
+    return {
+      tray: {
+        title: trayTitle,
+        tooltip: trayTitle + (urgent.length
+          ? " · " + urgent.length + " 个 24 小时内截止" : " · 点击看列表"),
+        error: urgent.length ? urgent[0].title + " 24 小时内截止" : "",
+        menu: [
+          {label: "立即刷新", onClick: () => { void run(); }},
+          {separator: true},
+          {label: "当前可领 " + s.games.length + " 个", disabled: true},
+        ],
+      },
+      panel: h("Column", {preferredWidth: 396, gap: 8, padding: 12, fillWidth: true},
+        h("Row", {alignItems: "center", gap: 6},
+          text("免费游戏", {fontSize: 15, fontWeight: 700}),
+          caption(inFlight ? "刷新中…" : s.checkedAt ? "更新于 " + localTime(s.checkedAt) : ""),
+          h("Spacer", {grow: 1}),
+          h("Text", {fontSize: 11, textColor: "accent",
+            onClick: () => { void run(); }}, "刷新")),
+        s.games.length
+          ? h("Column", {gap: 2, fillWidth: true}, s.games.map(gameRow))
+          : caption(inFlight ? "正在拉取免费游戏…" : "暂时没有可领的免费游戏，稍后再来看看。"),
+        s.upcoming.length
+          ? h("Column", {gap: 2},
+              caption("即将免费：" + s.upcoming.map(u =>
+                u.title + (u.start ? "（" + dateText(u.start) + " 起）" : "")).join("、")))
+          : null,
+        s.errors.length ? caption(s.errors.join("；"), {textColor: "danger"}) : null,
+        h("Divider", {orientation: "horizontal"}),
+        caption("点击游戏打开领取页 · Epic 官方接口 + GamerPower · 每 6 小时刷新")),
+    };
+  },
+};
+  ]]></script>
+</bar>
