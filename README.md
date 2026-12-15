@@ -1,41 +1,118 @@
 # Free Games · 免费游戏
 
-## 中文
+[Metrix.Bar](https://metrix.bar/) 菜单栏免费游戏看板：Epic 每周免费游戏、
+Steam 限免、GOG 赠送游戏一处看全，带原价和领取截止时间，不再错过白嫖。
+只提醒不自动领取，点击游戏打开领取页。
 
-菜单栏免费游戏：Epic 每周免费、Steam 限免、GOG 赠送游戏一处看全，带原价和领取截止时间；24 小时内截止的标红并弹提醒，底部还有 Epic 即将免费预告。每 6 小时自动更新，无需账号和 Key。只提醒不自动领取，点击游戏打开领取页。
+| 浅色 | 深色 |
+| --- | --- |
+| ![浅色预览](previews/preview-light.png) | ![深色预览](previews/preview-dark.png) |
 
-**用法**：下载 `free-games.bar` 双击安装，或在 Awesome.Metrix.Bar 里安装。看到想领的点游戏名，登录商店点领取即可。
+- 菜单栏显示 `免费游戏 5`，即当前可领数量；有游戏 24 小时内截止时
+  菜单栏给出提醒，悬停看详情。
+- 面板按截止时间从近到远列出每个游戏：商店（Epic / Steam / GOG）、
+  原价、截止时间（本机时区）、剩余时长；24 小时内截止的圆点和
+  剩余时间标红。底部显示 Epic 即将免费的游戏预告。
+- 点击游戏直达领取页，在商店登录点领取即可。
+- 每 6 小时自动刷新，不用账号不用 Key。
 
-## English
+## 设置说明
+
+**配置项**：无，装上即用。提醒规则固定：24 小时内截止标红并在菜单栏
+提醒；没公布截止时间的显示「截止未公布」。上次拉取的列表缓存在看板
+本地存储，某个数据源失败时保留旧数据并在面板底部提示，不会变空白。
+
+**菜单栏显示规则**：常驻显示「免费游戏 + 当前可领数量」；有游戏
+24 小时内截止时附带提醒。右键菜单可「立即刷新」，并显示当前可领数。
+
+**刷新频率**：每 6 小时自动刷新；也可点面板右上角「刷新」或右键菜单
+「立即刷新」手动拉取。
+
+**权限**：`.bar` 中仅声明两个网络来源——
+`store-site-backend-static.ak.epicgames.com`（Epic 官方接口）和
+`www.gamerpower.com`（GamerPower API）。无文件、无系统权限，
+不收集任何数据。
+
+## 数据源
+
+- **Epic**：Epic 商店官方 `freeGamesPromotions` 接口（每周免费、
+  准确的领取时间窗和即将免费预告）。
+- **Steam / GOG**（及 Epic 额外赠送）：免费的
+  [GamerPower API](https://www.gamerpower.com/api-read)，与 Epic
+  官方数据去重合并；原价以 GamerPower 标注为准。
+
+## 注意事项
+
+- 这是提醒看板，不会登录或替你领取，领取在商店页面完成。
+- 截止时间按本机时区显示；没公布截止的显示「截止未公布」。
+- Steam 条目多为限时免费保留或 Key 赠送，具体条款以领取页为准。
+- 可领范围可能因地区而异，以商店页面为准。
+
+## 安装
+
+收录后从 [Awesome.Metrix.Bar](https://awesome.metrix.bar/) 安装，
+或下载本仓库（或 Release）的 `free-games.bar` 双击用 Metrix.Bar 打开。
+
+## 许可
+
+MIT
+
+---
+
+# Free Games (English)
 
 A [Metrix.Bar](https://metrix.bar/) menu-bar dashboard for free games you
 can keep: Epic weekly freebies, Steam limited-time freebies and GOG
-giveaways, with claim deadlines so you never miss one.
+giveaways in one place, with original prices and claim deadlines so you
+never miss one. Reminder only — click a game to open its claim page.
 
-![Preview](previews/preview-1.png)
+| Light | Dark |
+| --- | --- |
+| ![Light preview](previews/preview-light.png) | ![Dark preview](previews/preview-dark.png) |
 
-- Menu bar shows `免费游戏 6` — how many games are claimable right now —
+- Menu bar shows `免费游戏 5` — how many games are claimable right now —
   and warns when one ends within 24 hours.
-- Panel lists each game with its store (Epic / Steam / GOG), original
-  price and claim deadline; games ending within 24 hours are highlighted
-  in red. Upcoming Epic freebies are shown at the bottom.
+- Panel lists games by deadline, soonest first: store (Epic / Steam /
+  GOG), original price, deadline in your local time, and time left.
+  Games ending within 24 hours get a red dot and red countdown.
+  Upcoming Epic freebies are previewed at the bottom.
 - Click a game to open its claim page in your browser.
 - Refreshes every 6 hours. No account, no API key.
+
+## Settings
+
+**Configuration**: none — it just works. The reminder rule is fixed:
+games ending within 24 hours are highlighted in red and flagged in the
+menu bar; games without a published end date show 截止未公布
+(deadline not announced). The last fetched list is cached in local
+storage; if a source fails, the old data stays on screen with a note
+instead of going blank.
+
+**Menu bar**: always shows "免费游戏" plus the claimable count, with a
+warning when a game ends within 24 hours. The right-click menu offers
+立即刷新 (refresh now) and the current count.
+
+**Refresh**: every 6 hours automatically, or tap 刷新 in the panel /
+立即刷新 in the menu-bar menu.
+
+**Permissions**: the `.bar` declares network access to exactly two
+origins — `store-site-backend-static.ak.epicgames.com` (official Epic
+feed) and `www.gamerpower.com` (GamerPower API). No file or system
+access, no data collection.
 
 ## Data sources
 
 - **Epic**: the official Epic Games Store `freeGamesPromotions` feed
-  (weekly free games, exact claim windows).
+  (weekly free games, exact claim windows, upcoming preview).
 - **Steam / GOG** (and extra Epic giveaways): the free
   [GamerPower API](https://www.gamerpower.com/api-read), deduplicated
-  against the Epic feed.
+  against the Epic feed; original prices come from GamerPower.
 
 ## Notes
 
 - This is a reminder dashboard: it never logs in or claims games for
   you. Claiming happens on the store page.
-- Deadlines are shown in your local time; games without a published end
-  date show 截止未公布 (deadline not announced).
+- Deadlines are shown in your local time.
 - Steam entries are usually limited-time "free to keep" offers or key
   giveaways — check the claim page for the exact terms.
 - Availability can vary by region; the store page is the final word.
@@ -43,44 +120,9 @@ giveaways, with claim deadlines so you never miss one.
 ## Install
 
 Install from [Awesome.Metrix.Bar](https://awesome.metrix.bar/) once
-listed, or download `free-games.bar` from this repository and open it
-with Metrix.Bar.
+listed, or download `free-games.bar` from this repository (or its
+Releases) and open it with Metrix.Bar.
 
 ## License
-
-MIT
-
----
-
-# Free Games · 免费游戏（中文）
-
-[Metrix.Bar](https://metrix.bar/) 菜单栏免费游戏看板：Epic 每周免费游戏、
-Steam 限免、GOG 赠送游戏，带领取截止时间，不再错过白嫖。
-
-- 菜单栏显示 `免费游戏 6`，即当前可领数量；有游戏 24 小时内截止时提醒。
-- 面板列出每个游戏的商店（Epic / Steam / GOG）、原价和截止时间，
-  24 小时内截止的标红；底部显示 Epic 即将免费的游戏。
-- 点击游戏直达领取页。
-- 每 6 小时刷新，不用账号不用 Key。
-
-## 数据源
-
-- **Epic**：Epic 商店官方 `freeGamesPromotions` 接口（每周免费、准确时间窗）。
-- **Steam / GOG**（及 Epic 额外赠送）：免费的
-  [GamerPower API](https://www.gamerpower.com/api-read)，与 Epic 官方数据去重合并。
-
-## 说明
-
-- 这是提醒看板，不会登录或替你领取，领取在商店页面完成。
-- 截止时间按本机时区显示；没公布截止的显示「截止未公布」。
-- Steam 条目多为限时免费保留或 Key 赠送，具体以领取页为准。
-- 可领范围可能因地区而异，以商店页面为准。
-
-## 安装
-
-收录后从 [Awesome.Metrix.Bar](https://awesome.metrix.bar/) 安装，
-或下载本仓库的 `free-games.bar` 用 Metrix.Bar 打开。
-
-## 许可
 
 MIT

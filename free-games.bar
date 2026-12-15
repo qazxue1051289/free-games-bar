@@ -1,4 +1,4 @@
-<bar protocol-version="0" version="1.0.1" id="free-games" title="Free Games · 免费游戏"
+<bar protocol-version="0" version="1.0.2" id="free-games" title="Free Games · 免费游戏"
      category="gaming" description="免费游戏看板：菜单栏看 Epic 每周免费游戏和 Steam、GOG 限免，带原价和领取截止时间，24 小时内截止标红提醒，点击直达领取页，每 6 小时自动更新。Free games you can keep, in your menu bar: Epic weekly freebies plus Steam and GOG giveaways with claim deadlines, refreshed every 6 hours."
      license="MIT" refresh="6h" material="glass"
      icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0MzQUVEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGxpbmUgeDE9IjYiIHkxPSIxMiIgeDI9IjEwIiB5Mj0iMTIiLz48bGluZSB4MT0iOCIgeTE9IjEwIiB4Mj0iOCIgeTI9IjE0Ii8+PGxpbmUgeDE9IjE1IiB5MT0iMTMiIHgyPSIxNS4wMSIgeTI9IjEzIi8+PGxpbmUgeDE9IjE4IiB5MT0iMTEiIHgyPSIxOC4wMSIgeTI9IjExIi8+PHBhdGggZD0iTTE3LjMyIDVINi42OGE0IDQgMCAwIDAtMy45NzggMy41OWMtLjAwNi4wNTItLjAxLjEwMS0uMDE3LjE1MkMyLjYwNCA5LjQxNiAyIDE0LjQ1NiAyIDE2YTMgMyAwIDAgMCAzIDNjMSAwIDEuNS0uNSAyLTFsMS40MTQtMS40MTRBMiAyIDAgMCAxIDkuODI4IDE2aDQuMzQ0YTIgMiAwIDAgMSAxLjQxNC41ODZMMTcgMThjLjUuNSAxIDEgMiAxYTMgMyAwIDAgMCAzLTNjMC0xLjU0NS0uNjA0LTYuNTg0LS42ODUtNy4yNTgtLjAwNy0uMDUtLjAxMS0uMDE3LS4xNTFBNCA0IDAgMCAwIDE3LjMyIDV6Ii8+PC9zdmc+">
@@ -6,25 +6,65 @@
     <network origin="https://store-site-backend-static.ak.epicgames.com" />
     <network origin="https://www.gamerpower.com" />
   </permissions>
-  <docs><![CDATA[Free Games · 免费游戏 — never miss a free game you get to keep.
+  <docs><![CDATA[Free Games · 免费游戏 — 不再错过能永久保留的免费游戏。
 
-The menu bar shows how many free games are claimable right now, e.g.
-"免费游戏 6", and warns when one ends within 24 hours. The panel lists
-each game with its store (Epic / Steam / GOG), original price and claim
-deadline. Click a game to open its claim page in your browser and claim
-it on the store — this dashboard only reminds, it never logs in or
-claims for you.
+菜单栏显示当前可领数量（如「免费游戏 5」），有游戏 24 小时内截止时
+菜单栏会给出提醒，面板里该游戏的圆点和剩余时间标红。面板按截止时间
+从近到远列出每个游戏：商店（Epic / Steam / GOG）、原价、截止时间
+（本机时区）和剩余时长；底部是 Epic 即将免费的预告。点击游戏打开
+领取页，在商店登录领取——本看板只提醒，不登录、不代领。
+
+数据源：Epic 每周免费来自 Epic 商店官方 freeGamesPromotions 接口；
+Steam、GOG 限免（及 Epic 额外赠送）来自免费的 GamerPower API，
+与官方数据去重合并，原价以 GamerPower 标注为准。
+
+权限：仅声明两个网络来源——store-site-backend-static.ak.epicgames.com
+和 www.gamerpower.com；无文件、无系统权限，不收集任何数据。
+上次列表缓存在看板本地存储，某个数据源失败时保留旧数据并在面板
+底部提示，不会变空白。
+
+配置：无任何配置项，装上即用。提醒规则固定：24 小时内截止标红并在
+菜单栏提醒；没公布截止时间的显示「截止未公布」。
+
+刷新：每 6 小时自动刷新，也可点面板右上角「刷新」或菜单栏右键菜单
+「立即刷新」。
+
+注意：Steam 条目多为限时免费保留或 Key 赠送，具体条款以领取页为准；
+可领范围可能因地区而异，以商店页面为准。
+
+---
+
+Free Games — never miss a free game you get to keep.
+
+The menu bar shows how many free games are claimable right now (e.g.
+"免费游戏 5") and warns when one ends within 24 hours; in the panel
+that game's dot and remaining time turn red. Games are listed by
+deadline, soonest first, with store (Epic / Steam / GOG), original
+price, deadline in your local time and time left; upcoming Epic
+freebies are previewed at the bottom. Click a game to open its claim
+page and claim it on the store — this dashboard only reminds, it never
+logs in or claims for you.
 
 Sources: Epic weekly freebies come from the official Epic Games Store
-free-games feed; Steam and GOG giveaways come from the free GamerPower
-API. Refreshes every 6 hours; tap 刷新 to check now. No account, no key.
+freeGamesPromotions feed; Steam and GOG giveaways (plus extra Epic
+ones) come from the free GamerPower API, deduplicated against the
+official feed.
 
-Notes:
-- Deadlines are shown in your local time. A game with no listed end
-  date shows 截止未公布.
-- Steam entries are usually limited-time "free to keep" offers or key
-  giveaways; check the claim page for the exact terms.
-- Availability can vary by region; the store page is the final word.]]></docs>
+Permissions: network access to exactly two origins —
+store-site-backend-static.ak.epicgames.com and www.gamerpower.com.
+No file or system access, no data collection. The last list is cached
+in local storage; if a source fails, the old data stays with a note.
+
+Settings: none — it just works. The reminder rule is fixed: games
+ending within 24 hours are highlighted and flagged in the menu bar;
+games without a published end date show 截止未公布.
+
+Refresh: every 6 hours automatically, or tap 刷新 in the panel /
+立即刷新 in the menu-bar menu.
+
+Notes: Steam entries are usually limited-time "free to keep" offers
+or key giveaways — check the claim page for exact terms. Availability
+can vary by region; the store page is the final word.]]></docs>
   <script apis="match-media localStorage"><![CDATA[
 // Free Games · 免费游戏 for Metrix.Bar. MIT License.
 // Epic weekly freebies: official Epic freeGamesPromotions feed.
