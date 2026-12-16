@@ -1,7 +1,7 @@
-<bar protocol-version="0" version="1.0.6" id="free-games" title="Free Games · 免费游戏"
+<bar protocol-version="0" version="1.0.7" id="free-games" title="Free Games · 免费游戏"
      category="gaming" description="免费游戏看板：菜单栏看 Epic、Steam、GOG、itch.io、微软商店、IndieGala 等多平台限免游戏，带原价和领取截止时间，24 小时内截止标红提醒，点击直达领取页，刷新间隔可选（手动/1/6/12/24 小时，默认 6 小时）。Free games you can keep, in your menu bar: giveaways across Epic, Steam, GOG, itch.io, Microsoft Store, IndieGala and more, with claim deadlines; refresh interval adjustable (manual / 1 / 6 / 12 / 24 h, default 6 h)."
-     license="MIT" refresh="1h" material="solid" open-mode="window" window-style="standard"
-     icon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzdDM0FFRCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTM0LjY0IDEwSDEzLjM2YTggOCAwIDAgMC03Ljk1NiA3LjE4Yy0uMDEyLjEwNC0uMDIuMjAyLS4wMzQuMzA0QzUuMjA4IDE4LjgzMiA0IDI4LjkxMiA0IDMyYTYgNiAwIDAgMCA2IDZjMiAwIDMtMSA0LTJsMi44MjgtMi44MjhBNCA0IDAgMCAxIDE5LjY1NiAzMmg4LjY4OGE0IDQgMCAwIDEgMi44MjggMS4xNzJMMzQgMzZjMSAxIDIgMiA0IDJhNiA2IDAgMCAwIDYtNmMwLTMuMDktMS4yMDgtMTMuMTY4LTEuMzctMTQuNTE2LS4wMTQtLjEtLjAyMi0uMi0uMDM0LS4zMDJBOCA4IDAgMCAwIDM0LjY0IDEweiIvPjxwYXRoIGQ9Ik0xMiAyNGg4TTE2IDIwdjgiLz48cGF0aCBkPSJNMzAgMjZoLjAxTTM2IDIyaC4wMSIgc3Ryb2tlLXdpZHRoPSI0LjQiLz48L2c+PC9zdmc+">
+     license="MIT" refresh="1h" material="solid" open-mode="window" window-style="frameless"
+     icon="ri:gamepad-line">
   <permissions>
     <network origin="https://store-site-backend-static.ak.epicgames.com" />
     <network origin="https://www.gamerpower.com" />
@@ -339,6 +339,7 @@ export default {
     const trayTitle = "免费游戏 " + games.length;
     return {
       tray: {
+        icon: "data:image/svg+xml," + encodeURIComponent(LOGO),
         title: trayTitle,
         tooltip: trayTitle + (urgent.length
           ? " · " + urgent.length + " 个 24 小时内截止" : " · 点击看列表"),

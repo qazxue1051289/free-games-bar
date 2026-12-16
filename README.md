@@ -147,3 +147,7 @@ Releases) and open it with Metrix.Bar.
 MIT
 
 - **1.0.5**：补 shell API 声明，点击游戏可打开领取页；面板图标改图片渲染不再黑方块，窗口图标补尺寸
+
+**v1.0.7**：图标改命名图标 ri:gamepad-line、窗口改 frameless（悬停置顶/关闭，同 Speedtest），任务栏图标与置顶关闭对齐。
+
+- **1.0.7** — Named ri:gamepad-line icon and frameless window (hover pin/close, like Speedtest).
