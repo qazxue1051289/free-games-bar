@@ -1,6 +1,6 @@
-<bar protocol-version="0" version="1.0.2" id="free-games" title="Free Games · 免费游戏"
+<bar protocol-version="0" version="1.0.3" id="free-games" title="Free Games · 免费游戏"
      category="gaming" description="免费游戏看板：菜单栏看 Epic 每周免费游戏和 Steam、GOG 限免，带原价和领取截止时间，24 小时内截止标红提醒，点击直达领取页，每 6 小时自动更新。Free games you can keep, in your menu bar: Epic weekly freebies plus Steam and GOG giveaways with claim deadlines, refreshed every 6 hours."
-     license="MIT" refresh="6h" material="glass"
+     license="MIT" refresh="6h" material="solid"
      icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0MzQUVEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGxpbmUgeDE9IjYiIHkxPSIxMiIgeDI9IjEwIiB5Mj0iMTIiLz48bGluZSB4MT0iOCIgeTE9IjEwIiB4Mj0iOCIgeTI9IjE0Ii8+PGxpbmUgeDE9IjE1IiB5MT0iMTMiIHgyPSIxNS4wMSIgeTI9IjEzIi8+PGxpbmUgeDE9IjE4IiB5MT0iMTEiIHgyPSIxOC4wMSIgeTI9IjExIi8+PHBhdGggZD0iTTE3LjMyIDVINi42OGE0IDQgMCAwIDAtMy45NzggMy41OWMtLjAwNi4wNTItLjAxLjEwMS0uMDE3LjE1MkMyLjYwNCA5LjQxNiAyIDE0LjQ1NiAyIDE2YTMgMyAwIDAgMCAzIDNjMSAwIDEuNS0uNSAyLTFsMS40MTQtMS40MTRBMiAyIDAgMCAxIDkuODI4IDE2aDQuMzQ0YTIgMiAwIDAgMSAxLjQxNC41ODZMMTcgMThjLjUuNSAxIDEgMiAxYTMgMyAwIDAgMCAzLTNjMC0xLjU0NS0uNjA0LTYuNTg0LS42ODUtNy4yNTgtLjAwNy0uMDUtLjAxMS0uMDE3LS4xNTFBNCA0IDAgMCAwIDE3LjMyIDV6Ii8+PC9zdmc+">
   <permissions>
     <network origin="https://store-site-backend-static.ak.epicgames.com" />
@@ -160,7 +160,7 @@ async function run() {
     ["GOG", () => fetchGamerPower("gog", "GOG")],
     ["Epic 补充", () => fetchGamerPower("epic-games-store", "Epic")],
   ];
-  for (const [name, fn] of jobs) {
+  await Promise.all(jobs.map(async ([name, fn]) => {
     try {
       for (const g of await fn()) {
         const old = byKey.get(g.key);
@@ -173,7 +173,7 @@ async function run() {
     } catch (e) {
       errors.push(name + " 数据源失败");
     }
-  }
+  }));
   const now = Date.now();
   const games = [...byKey.values()]
     .filter(g => !g.end || g.end > now)
@@ -239,8 +239,10 @@ export default {
     const s = loadStore();
     if (!s.checkedAt && !inFlight) setTimeout(() => { void run(); }, 0);
     const now = Date.now();
-    const urgent = s.games.filter(g => g.end && g.end - now < DAY);
-    const trayTitle = "免费游戏 " + s.games.length;
+    const games = s.games.filter(g => !g.end || g.end > now);
+    const upcoming = s.upcoming.filter(u => !u.start || u.start > now);
+    const urgent = games.filter(g => g.end && g.end - now < DAY);
+    const trayTitle = "免费游戏 " + games.length;
     return {
       tray: {
         title: trayTitle,
@@ -250,7 +252,7 @@ export default {
         menu: [
           {label: "立即刷新", onClick: () => { void run(); }},
           {separator: true},
-          {label: "当前可领 " + s.games.length + " 个", disabled: true},
+          {label: "当前可领 " + games.length + " 个", disabled: true},
         ],
       },
       panel: h("Column", {preferredWidth: 396, gap: 8, padding: 12, fillWidth: true},
@@ -260,12 +262,13 @@ export default {
           h("Spacer", {grow: 1}),
           h("Text", {fontSize: 11, textColor: "accent",
             onClick: () => { void run(); }}, "刷新")),
-        s.games.length
-          ? h("Column", {gap: 2, fillWidth: true}, s.games.map(gameRow))
+        games.length
+          ? h("Scroll", {maxHeight: 470, minHeight: 0, fillWidth: true},
+              h("Column", {gap: 2, fillWidth: true}, games.map(gameRow)))
           : caption(inFlight ? "正在拉取免费游戏…" : "暂时没有可领的免费游戏，稍后再来看看。"),
-        s.upcoming.length
+        upcoming.length
           ? h("Column", {gap: 2},
-              caption("即将免费：" + s.upcoming.map(u =>
+              caption("即将免费：" + upcoming.map(u =>
                 u.title + (u.start ? "（" + dateText(u.start) + " 起）" : "")).join("、")))
           : null,
         s.errors.length ? caption(s.errors.join("；"), {textColor: "danger"}) : null,
