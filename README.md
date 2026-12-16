@@ -139,3 +139,5 @@ Releases) and open it with Metrix.Bar.
 ## License
 
 MIT
+
+- **1.0.5**：补 shell API 声明，点击游戏可打开领取页；面板图标改图片渲染不再黑方块，窗口图标补尺寸
