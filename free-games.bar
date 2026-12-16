@@ -1,7 +1,7 @@
-<bar protocol-version="0" version="1.0.3" id="free-games" title="Free Games · 免费游戏"
-     category="gaming" description="免费游戏看板：菜单栏看 Epic 每周免费游戏和 Steam、GOG 限免，带原价和领取截止时间，24 小时内截止标红提醒，点击直达领取页，每 6 小时自动更新。Free games you can keep, in your menu bar: Epic weekly freebies plus Steam and GOG giveaways with claim deadlines, refreshed every 6 hours."
-     license="MIT" refresh="6h" material="solid"
-     icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0MzQUVEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGxpbmUgeDE9IjYiIHkxPSIxMiIgeDI9IjEwIiB5Mj0iMTIiLz48bGluZSB4MT0iOCIgeTE9IjEwIiB4Mj0iOCIgeTI9IjE0Ii8+PGxpbmUgeDE9IjE1IiB5MT0iMTMiIHgyPSIxNS4wMSIgeTI9IjEzIi8+PGxpbmUgeDE9IjE4IiB5MT0iMTEiIHgyPSIxOC4wMSIgeTI9IjExIi8+PHBhdGggZD0iTTE3LjMyIDVINi42OGE0IDQgMCAwIDAtMy45NzggMy41OWMtLjAwNi4wNTItLjAxLjEwMS0uMDE3LjE1MkMyLjYwNCA5LjQxNiAyIDE0LjQ1NiAyIDE2YTMgMyAwIDAgMCAzIDNjMSAwIDEuNS0uNSAyLTFsMS40MTQtMS40MTRBMiAyIDAgMCAxIDkuODI4IDE2aDQuMzQ0YTIgMiAwIDAgMSAxLjQxNC41ODZMMTcgMThjLjUuNSAxIDEgMiAxYTMgMyAwIDAgMCAzLTNjMC0xLjU0NS0uNjA0LTYuNTg0LS42ODUtNy4yNTgtLjAwNy0uMDUtLjAxMS0uMDE3LS4xNTFBNCA0IDAgMCAwIDE3LjMyIDV6Ii8+PC9zdmc+">
+<bar protocol-version="0" version="1.0.4" id="free-games" title="Free Games · 免费游戏"
+     category="gaming" description="免费游戏看板：菜单栏看 Epic 每周免费游戏和 Steam、GOG 限免，带原价和领取截止时间，24 小时内截止标红提醒，点击直达领取页，刷新间隔可选（手动/1/6/12/24 小时，默认 6 小时）。Free games you can keep, in your menu bar: Epic weekly freebies plus Steam and GOG giveaways with claim deadlines; refresh interval adjustable (manual / 1 / 6 / 12 / 24 h, default 6 h)."
+     license="MIT" refresh="1h" material="solid" open-mode="window" window-style="standard"
+     icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTEiIGZpbGw9IiM3QzNBRUQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zNC42NCAxMEgxMy4zNmE4IDggMCAwIDAtNy45NTYgNy4xOGMtLjAxMi4xMDQtLjAyLjIwMi0uMDM0LjMwNEM1LjIwOCAxOC44MzIgNCAyOC45MTIgNCAzMmE2IDYgMCAwIDAgNiA2YzIgMCAzLTEgNC0ybDIuODI4LTIuODI4QTQgNCAwIDAgMSAxOS42NTYgMzJoOC42ODhhNCA0IDAgMCAxIDIuODI4IDEuMTcyTDM0IDM2YzEgMSAyIDIgNCAyYTYgNiAwIDAgMCA2LTZjMC0zLjA5LTEuMjA4LTEzLjE2OC0xLjM3LTE0LjUxNi0uMDE0LS4xLS4wMjItLjItLjAzNC0uMzAyQTggOCAwIDAgMCAzNC42NCAxMHoiLz48cGF0aCBkPSJNMTIgMjRoOE0xNiAyMHY4Ii8+PHBhdGggZD0iTTMwIDI2aC4wMU0zNiAyMmguMDEiIHN0cm9rZS13aWR0aD0iNC40Ii8+PC9nPjwvc3ZnPg==">
   <permissions>
     <network origin="https://store-site-backend-static.ak.epicgames.com" />
     <network origin="https://www.gamerpower.com" />
@@ -23,11 +23,12 @@ Steam、GOG 限免（及 Epic 额外赠送）来自免费的 GamerPower API，
 上次列表缓存在看板本地存储，某个数据源失败时保留旧数据并在面板
 底部提示，不会变空白。
 
-配置：无任何配置项，装上即用。提醒规则固定：24 小时内截止标红并在
-菜单栏提醒；没公布截止时间的显示「截止未公布」。
+配置：刷新间隔可选——手动 / 1 / 6 / 12 / 24 小时（默认 6 小时，
+面板顶部切换并记住选择），其余无配置项，装上即用。提醒规则固定：
+24 小时内截止标红并在菜单栏提醒；没公布截止时间的显示「截止未公布」。
 
-刷新：每 6 小时自动刷新，也可点面板右上角「刷新」或菜单栏右键菜单
-「立即刷新」。
+刷新：默认每 6 小时自动刷新，也可点面板右上角「刷新」或菜单栏右键
+菜单「立即刷新」。
 
 注意：Steam 条目多为限时免费保留或 Key 赠送，具体条款以领取页为准；
 可领范围可能因地区而异，以商店页面为准。
@@ -55,11 +56,13 @@ store-site-backend-static.ak.epicgames.com and www.gamerpower.com.
 No file or system access, no data collection. The last list is cached
 in local storage; if a source fails, the old data stays with a note.
 
-Settings: none — it just works. The reminder rule is fixed: games
-ending within 24 hours are highlighted and flagged in the menu bar;
-games without a published end date show 截止未公布.
+Settings: the refresh interval is adjustable in the panel — manual,
+1, 6, 12 or 24 hours (default 6 hours, remembered across restarts);
+nothing else to configure. The reminder rule is fixed: games ending
+within 24 hours are highlighted and flagged in the menu bar; games
+without a published end date show 截止未公布.
 
-Refresh: every 6 hours automatically, or tap 刷新 in the panel /
+Refresh: every 6 hours by default, or tap 刷新 in the panel /
 立即刷新 in the menu-bar menu.
 
 Notes: Steam entries are usually limited-time "free to keep" offers
@@ -70,6 +73,9 @@ can vary by region; the store page is the final word.]]></docs>
 // Epic weekly freebies: official Epic freeGamesPromotions feed.
 // Steam/GOG giveaways: GamerPower API (gamerpower.com/api).
 // Reminder only — claiming happens on the store page, no login here.
+// v1.0.4: colored rounded-square icon, larger refresh button, selectable
+// refresh interval (manual / 1 / 6 / 12 / 24 h, default 6 h; the 1h host tick
+// is gated by the stored interval in scheduled()).
 
 const h = (type, props, ...children) =>
   ({type, props: props || {}, children: children.flat().filter(c => c != null && c !== false && c !== "")});
@@ -78,6 +84,11 @@ const STORE_KEY = "free-games:v1";
 const EPIC_API = "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=US&allowCountries=US";
 const GP_API = "https://www.gamerpower.com/api/giveaways?platform=";
 const DAY = 24 * 3600 * 1000;
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#7C3AED"/><g fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34.64 10H13.36a8 8 0 0 0-7.956 7.18c-.012.104-.02.202-.034.304C5.208 18.832 4 28.912 4 32a6 6 0 0 0 6 6c2 0 3-1 4-2l2.828-2.828A4 4 0 0 1 19.656 32h8.688a4 4 0 0 1 2.828 1.172L34 36c1 1 2 2 4 2a6 6 0 0 0 6-6c0-3.09-1.208-13.168-1.37-14.516-.014-.1-.022-.2-.034-.302A8 8 0 0 0 34.64 10z"/><path d="M12 24h8M16 20v8"/><path d="M30 26h.01M36 22h.01" stroke-width="4.4"/></g></svg>`;
+const INTERVAL_OPTIONS = [
+  {hours: 0, label: "手动"}, {hours: 1, label: "1小时"}, {hours: 6, label: "6小时"},
+  {hours: 12, label: "12小时"}, {hours: 24, label: "24小时"},
+];
 
 let store = null;
 function loadStore() {
@@ -86,12 +97,41 @@ function loadStore() {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (data && Array.isArray(data.games)) { store = data; return store; }
   } catch {}
-  store = {games: [], upcoming: [], checkedAt: null, errors: []};
+  store = {games: [], upcoming: [], checkedAt: null, errors: [],
+    intervalHours: 6, lastRunAt: null};
   return store;
 }
 function saveStore() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
 }
+
+// Refresh interval: stored in the store; data from older versions has no
+// intervalHours and falls back to the original 6-hour default.
+function intervalHours() {
+  const v = loadStore().intervalHours;
+  return INTERVAL_OPTIONS.some(o => o.hours === v) ? v : 6;
+}
+// The host ticks scheduled() every hour (refresh="1h"); only run when the
+// chosen interval has elapsed since the last fetch attempt (manual or auto).
+// 30s slack absorbs tick jitter so an hourly interval is not skipped.
+function shouldRun(now) {
+  const iv = intervalHours();
+  if (iv === 0) return false; // manual only
+  const s = loadStore();
+  const last = s.lastRunAt || s.checkedAt || 0;
+  if (!last) return true;
+  return (now == null ? Date.now() : now) - last >= iv * 3600000 - 30000;
+}
+function setIntervalHours(hours) {
+  loadStore().intervalHours = hours;
+  saveStore();
+  $metrix.invalidate();
+  if (shouldRun()) void run(); // newly chosen interval already overdue: fetch now
+}
+const intervalLabel = () => {
+  const iv = intervalHours();
+  return iv ? `每 ${iv} 小时刷新` : "手动刷新";
+};
 
 function cleanTitle(t) {
   return (t || "").replace(/\s*\((Epic Games|Steam|GOG)\)\s*(Key\s*)?Giveaway\s*$/i, "").trim();
@@ -147,6 +187,8 @@ async function run() {
   if (inFlight) return;
   inFlight = true;
   const s = loadStore();
+  s.lastRunAt = Date.now();
+  saveStore();
   const errors = [];
   const byKey = new Map();
   let upcoming = [];
@@ -213,6 +255,28 @@ const text = (value, props) => h("Text", {fontSize: 12.5, ...props}, value);
 const caption = (value, props) => text(value, {fontSize: 11, textColor: "textMuted", ...props});
 const STORE_COLORS = {Epic: "#7C3AED", Steam: "#2563EB", GOG: "#9333EA"};
 
+function refreshButton() {
+  const onClick = () => { void run(); };
+  return h("Row", {alignItems: "center", gap: 4, paddingY: 6, paddingX: 12, radius: 8,
+      background: "surfaceHover", hover: {background: "surfaceHover"}, shrink: 0, onClick},
+    h("Text", {fontSize: 14, fontWeight: 600, textColor: "accent", onClick}, "刷新"));
+}
+
+function intervalChips() {
+  const cur = intervalHours();
+  return h("Row", {alignItems: "center", gap: 6},
+    caption("自动刷新"),
+    INTERVAL_OPTIONS.map(o => {
+      const selected = o.hours === cur;
+      const onClick = () => setIntervalHours(o.hours);
+      return h("Row", {key: o.hours, alignItems: "center", paddingY: 4, paddingX: 8, radius: 10,
+          background: selected ? "accent" : "surfaceHover",
+          hover: {background: "surfaceHover"}, shrink: 0, onClick},
+        h("Text", {fontSize: 11, fontWeight: selected ? 700 : 400,
+          textColor: selected ? "#FFFFFF" : "textMuted", onClick}, o.label));
+    }));
+}
+
 function gameRow(g) {
   const urgent = g.end && g.end - Date.now() < DAY;
   const detail = [g.store, g.worth ? "原价 " + g.worth : null,
@@ -232,6 +296,7 @@ function gameRow(g) {
 
 export default {
   async scheduled(env) {
+    if (!shouldRun()) return;
     await Promise.race([run(), new Promise(r => setTimeout(r, 30000))]);
   },
 
@@ -257,11 +322,12 @@ export default {
       },
       panel: h("Column", {preferredWidth: 396, gap: 8, padding: 12, fillWidth: true},
         h("Row", {alignItems: "center", gap: 6},
+          h("Icon", {svg: LOGO, width: 22, height: 22, fontSize: 22, shrink: 0}),
           text("免费游戏", {fontSize: 15, fontWeight: 700}),
           caption(inFlight ? "刷新中…" : s.checkedAt ? "更新于 " + localTime(s.checkedAt) : ""),
           h("Spacer", {grow: 1}),
-          h("Text", {fontSize: 11, textColor: "accent",
-            onClick: () => { void run(); }}, "刷新")),
+          refreshButton()),
+        intervalChips(),
         games.length
           ? h("Scroll", {maxHeight: 470, minHeight: 0, fillWidth: true},
               h("Column", {gap: 2, fillWidth: true}, games.map(gameRow)))
@@ -273,7 +339,7 @@ export default {
           : null,
         s.errors.length ? caption(s.errors.join("；"), {textColor: "danger"}) : null,
         h("Divider", {orientation: "horizontal"}),
-        caption("点击游戏打开领取页 · Epic 官方接口 + GamerPower · 每 6 小时刷新")),
+        caption("点击游戏打开领取页 · Epic 官方接口 + GamerPower · " + intervalLabel())),
     };
   },
 };

@@ -14,21 +14,25 @@ Steam 限免、GOG 赠送游戏一处看全，带原价和领取截止时间，�
   原价、截止时间（本机时区）、剩余时长；24 小时内截止的圆点和
   剩余时间标红。底部显示 Epic 即将免费的游戏预告。
 - 点击游戏直达领取页，在商店登录点领取即可。
-- 每 6 小时自动刷新，不用账号不用 Key。
+- 刷新间隔可选（手动 / 1 / 6 / 12 / 24 小时，默认 6 小时），不用账号不用 Key。
+
+**v1.0.4**：新图标（紫底白手柄圆角方形）；刷新按钮加大；刷新间隔可选（手动 / 1 / 6 / 12 / 24 小时，默认 6 小时，记住选择）。
 
 **v1.0.3**：数据源并行拉取；已截止的游戏和已开始的「即将免费」不再显示/计数；列表可滚动；面板改 solid 材质。
 
 ## 设置说明
 
-**配置项**：无，装上即用。提醒规则固定：24 小时内截止标红并在菜单栏
-提醒；没公布截止时间的显示「截止未公布」。上次拉取的列表缓存在看板
-本地存储，某个数据源失败时保留旧数据并在面板底部提示，不会变空白。
+**配置项**：刷新间隔可选——手动 / 1 / 6 / 12 / 24 小时（默认 6 小时，
+面板顶部切换并记住选择），其余无配置项，装上即用。提醒规则固定：
+24 小时内截止标红并在菜单栏提醒；没公布截止时间的显示「截止未公布」。
+上次拉取的列表缓存在看板本地存储，某个数据源失败时保留旧数据并在
+面板底部提示，不会变空白。
 
 **菜单栏显示规则**：常驻显示「免费游戏 + 当前可领数量」；有游戏
 24 小时内截止时附带提醒。右键菜单可「立即刷新」，并显示当前可领数。
 
-**刷新频率**：每 6 小时自动刷新；也可点面板右上角「刷新」或右键菜单
-「立即刷新」手动拉取。
+**刷新频率**：默认每 6 小时自动刷新（间隔可在面板顶部改）；也可点
+面板右上角「刷新」或右键菜单「立即刷新」手动拉取。
 
 **权限**：`.bar` 中仅声明两个网络来源——
 `store-site-backend-static.ak.epicgames.com`（Epic 官方接口）和
@@ -79,11 +83,14 @@ never miss one. Reminder only — click a game to open its claim page.
   Games ending within 24 hours get a red dot and red countdown.
   Upcoming Epic freebies are previewed at the bottom.
 - Click a game to open its claim page in your browser.
-- Refreshes every 6 hours. No account, no API key.
+- Adjustable refresh interval (manual / 1 / 6 / 12 / 24 h, default
+  6 h). No account, no API key.
 
 ## Settings
 
-**Configuration**: none — it just works. The reminder rule is fixed:
+**Configuration**: the refresh interval is adjustable in the panel —
+manual, 1, 6, 12 or 24 hours (default 6 hours, remembered across
+restarts); nothing else to configure. The reminder rule is fixed:
 games ending within 24 hours are highlighted in red and flagged in the
 menu bar; games without a published end date show 截止未公布
 (deadline not announced). The last fetched list is cached in local
@@ -94,8 +101,12 @@ instead of going blank.
 warning when a game ends within 24 hours. The right-click menu offers
 立即刷新 (refresh now) and the current count.
 
-**Refresh**: every 6 hours automatically, or tap 刷新 in the panel /
-立即刷新 in the menu-bar menu.
+**Refresh**: every 6 hours by default (adjustable in the panel), or
+tap 刷新 in the panel / 立即刷新 in the menu-bar menu.
+
+**v1.0.4**: new colored rounded-square icon (white gamepad on purple),
+larger refresh button, selectable refresh interval (manual / 1 / 6 /
+12 / 24 h, default 6 h).
 
 **Permissions**: the `.bar` declares network access to exactly two
 origins — `store-site-backend-static.ak.epicgames.com` (official Epic
