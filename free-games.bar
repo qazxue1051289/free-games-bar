@@ -1,5 +1,5 @@
-<bar protocol-version="0" version="1.0.5" id="free-games" title="Free Games · 免费游戏"
-     category="gaming" description="免费游戏看板：菜单栏看 Epic 每周免费游戏和 Steam、GOG 限免，带原价和领取截止时间，24 小时内截止标红提醒，点击直达领取页，刷新间隔可选（手动/1/6/12/24 小时，默认 6 小时）。Free games you can keep, in your menu bar: Epic weekly freebies plus Steam and GOG giveaways with claim deadlines; refresh interval adjustable (manual / 1 / 6 / 12 / 24 h, default 6 h)."
+<bar protocol-version="0" version="1.0.6" id="free-games" title="Free Games · 免费游戏"
+     category="gaming" description="免费游戏看板：菜单栏看 Epic、Steam、GOG、itch.io、微软商店、IndieGala 等多平台限免游戏，带原价和领取截止时间，24 小时内截止标红提醒，点击直达领取页，刷新间隔可选（手动/1/6/12/24 小时，默认 6 小时）。Free games you can keep, in your menu bar: giveaways across Epic, Steam, GOG, itch.io, Microsoft Store, IndieGala and more, with claim deadlines; refresh interval adjustable (manual / 1 / 6 / 12 / 24 h, default 6 h)."
      license="MIT" refresh="1h" material="solid" open-mode="window" window-style="standard"
      icon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzdDM0FFRCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTM0LjY0IDEwSDEzLjM2YTggOCAwIDAgMC03Ljk1NiA3LjE4Yy0uMDEyLjEwNC0uMDIuMjAyLS4wMzQuMzA0QzUuMjA4IDE4LjgzMiA0IDI4LjkxMiA0IDMyYTYgNiAwIDAgMCA2IDZjMiAwIDMtMSA0LTJsMi44MjgtMi44MjhBNCA0IDAgMCAxIDE5LjY1NiAzMmg4LjY4OGE0IDQgMCAwIDEgMi44MjggMS4xNzJMMzQgMzZjMSAxIDIgMiA0IDJhNiA2IDAgMCAwIDYtNmMwLTMuMDktMS4yMDgtMTMuMTY4LTEuMzctMTQuNTE2LS4wMTQtLjEtLjAyMi0uMi0uMDM0LS4zMDJBOCA4IDAgMCAwIDM0LjY0IDEweiIvPjxwYXRoIGQ9Ik0xMiAyNGg4TTE2IDIwdjgiLz48cGF0aCBkPSJNMzAgMjZoLjAxTTM2IDIyaC4wMSIgc3Ryb2tlLXdpZHRoPSI0LjQiLz48L2c+PC9zdmc+">
   <permissions>
@@ -10,13 +10,14 @@
 
 菜单栏显示当前可领数量（如「免费游戏 5」），有游戏 24 小时内截止时
 菜单栏会给出提醒，面板里该游戏的圆点和剩余时间标红。面板按截止时间
-从近到远列出每个游戏：商店（Epic / Steam / GOG）、原价、截止时间
+从近到远列出每个游戏：商店（Epic / Steam / GOG / itch.io / 微软商店 / IndieGala 等）、原价、截止时间
 （本机时区）和剩余时长；底部是 Epic 即将免费的预告。点击游戏打开
 领取页，在商店登录领取——本看板只提醒，不登录、不代领。
 
 数据源：Epic 每周免费来自 Epic 商店官方 freeGamesPromotions 接口；
-Steam、GOG 限免（及 Epic 额外赠送）来自免费的 GamerPower API，
-与官方数据去重合并，原价以 GamerPower 标注为准。
+Steam、GOG、itch.io、微软商店、IndieGala 等多平台限免来自免费的
+GamerPower API（一次拉全部 PC 平台），与官方数据去重合并，原价以
+GamerPower 标注为准。纯手机/VR 条目不收。
 
 权限：仅声明两个网络来源——store-site-backend-static.ak.epicgames.com
 和 www.gamerpower.com；无文件、无系统权限，不收集任何数据。
@@ -40,16 +41,17 @@ Free Games — never miss a free game you get to keep.
 The menu bar shows how many free games are claimable right now (e.g.
 "免费游戏 5") and warns when one ends within 24 hours; in the panel
 that game's dot and remaining time turn red. Games are listed by
-deadline, soonest first, with store (Epic / Steam / GOG), original
+deadline, soonest first, with store (Epic / Steam / GOG / itch.io / Microsoft Store / IndieGala and more), original
 price, deadline in your local time and time left; upcoming Epic
 freebies are previewed at the bottom. Click a game to open its claim
 page and claim it on the store — this dashboard only reminds, it never
 logs in or claims for you.
 
 Sources: Epic weekly freebies come from the official Epic Games Store
-freeGamesPromotions feed; Steam and GOG giveaways (plus extra Epic
-ones) come from the free GamerPower API, deduplicated against the
-official feed.
+freeGamesPromotions feed; giveaways across Steam, GOG, itch.io,
+Microsoft Store, IndieGala and other PC stores come from the free
+GamerPower API in one all-platforms call, deduplicated against the
+official feed. Mobile-only and VR entries are skipped.
 
 Permissions: network access to exactly two origins —
 store-site-backend-static.ak.epicgames.com and www.gamerpower.com.
@@ -71,7 +73,8 @@ can vary by region; the store page is the final word.]]></docs>
   <script apis="match-media localStorage shell"><![CDATA[
 // Free Games · 免费游戏 for Metrix.Bar. MIT License.
 // Epic weekly freebies: official Epic freeGamesPromotions feed.
-// Steam/GOG giveaways: GamerPower API (gamerpower.com/api).
+// Multi-store giveaways (Steam/GOG/itch.io/Microsoft Store/IndieGala/…):
+// GamerPower API, one all-platforms call (gamerpower.com/api).
 // Reminder only — claiming happens on the store page, no login here.
 // v1.0.4: colored rounded-square icon, larger refresh button, selectable
 // refresh interval (manual / 1 / 6 / 12 / 24 h, default 6 h; the 1h host tick
@@ -82,7 +85,7 @@ const h = (type, props, ...children) =>
 
 const STORE_KEY = "free-games:v1";
 const EPIC_API = "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=US&allowCountries=US";
-const GP_API = "https://www.gamerpower.com/api/giveaways?platform=";
+const GP_API = "https://www.gamerpower.com/api/giveaways?type=game";
 const DAY = 24 * 3600 * 1000;
 const LOGO = `<svg width="48" height="48" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#7C3AED"/><g fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34.64 10H13.36a8 8 0 0 0-7.956 7.18c-.012.104-.02.202-.034.304C5.208 18.832 4 28.912 4 32a6 6 0 0 0 6 6c2 0 3-1 4-2l2.828-2.828A4 4 0 0 1 19.656 32h8.688a4 4 0 0 1 2.828 1.172L34 36c1 1 2 2 4 2a6 6 0 0 0 6-6c0-3.09-1.208-13.168-1.37-14.516-.014-.1-.022-.2-.034-.302A8 8 0 0 0 34.64 10z"/><path d="M12 24h8M16 20v8"/><path d="M30 26h.01M36 22h.01" stroke-width="4.4"/></g></svg>`;
 const INTERVAL_OPTIONS = [
@@ -134,7 +137,26 @@ const intervalLabel = () => {
 };
 
 function cleanTitle(t) {
-  return (t || "").replace(/\s*\((Epic Games|Steam|GOG)\)\s*(Key\s*)?Giveaway\s*$/i, "").trim();
+  return (t || "")
+    .replace(/\s*\([^)]*\)\s*(Key\s*)?Giveaway\s*$/i, "")
+    .replace(/\s*Giveaway\s*$/i, "").trim();
+}
+// GamerPower `platforms` is like "PC, Epic Games Store" / "PC, Itch.io,
+// DRM-Free" / "Android, iOS". Map to the store label shown in the panel;
+// null = not a PC store we list (mobile-only, VR).
+function storeFromGiveaway(g) {
+  const p = (g.platforms || "").toLowerCase();
+  const t = (g.title || "").toLowerCase();
+  if (p.includes("epic")) return "Epic";
+  if (p.includes("steam")) return "Steam";
+  if (p.includes("gog")) return "GOG";
+  if (p.includes("itch")) return "itch.io";
+  if (p.includes("microsoft") || p.includes("xbox")) return "微软商店";
+  if (t.includes("indiegala")) return "IndieGala";
+  if (t.includes("stove")) return "Stove";
+  if (p.includes("drm-free")) return "DRM-Free";
+  if (p.includes("pc")) return "PC";
+  return null;
 }
 function normKey(storeName, title) {
   return storeName + ":" + cleanTitle(title).toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -166,20 +188,27 @@ async function fetchEpic() {
   return {games, upcoming};
 }
 
-async function fetchGamerPower(platform, storeName) {
-  const resp = await fetch(GP_API + platform + "&type=game");
-  if (!resp.ok) throw new Error(storeName + " HTTP " + resp.status);
+async function fetchGamerPower() {
+  const resp = await fetch(GP_API);
+  if (!resp.ok) throw new Error("GamerPower HTTP " + resp.status);
   const data = await resp.json();
   if (!Array.isArray(data)) return []; // status 0 = none active right now
-  return data.filter(g => g.status === "Active").map(g => ({
-    store: storeName,
-    title: cleanTitle(g.title),
-    worth: g.worth && g.worth !== "N/A" ? g.worth : null,
-    end: g.end_date && g.end_date !== "N/A"
-      ? Date.parse(g.end_date.replace(" ", "T") + "Z") || null : null,
-    url: g.open_giveaway_url || g.gamerpower_url,
-    key: normKey(storeName, g.title),
-  }));
+  const out = [];
+  for (const g of data) {
+    if (g.status !== "Active") continue;
+    const store = storeFromGiveaway(g);
+    if (!store) continue; // mobile-only / VR
+    out.push({
+      store,
+      title: cleanTitle(g.title),
+      worth: g.worth && g.worth !== "N/A" ? g.worth : null,
+      end: g.end_date && g.end_date !== "N/A"
+        ? Date.parse(g.end_date.replace(" ", "T") + "Z") || null : null,
+      url: g.open_giveaway_url || g.gamerpower_url,
+      key: normKey(store, g.title),
+    });
+  }
+  return out;
 }
 
 let inFlight = false;
@@ -198,9 +227,7 @@ async function run() {
       upcoming = r.upcoming;
       return r.games;
     }],
-    ["Steam", () => fetchGamerPower("steam", "Steam")],
-    ["GOG", () => fetchGamerPower("gog", "GOG")],
-    ["Epic 补充", () => fetchGamerPower("epic-games-store", "Epic")],
+    ["GamerPower", () => fetchGamerPower()],
   ];
   await Promise.all(jobs.map(async ([name, fn]) => {
     try {
@@ -253,7 +280,9 @@ function localTime(ts) {
 
 const text = (value, props) => h("Text", {fontSize: 12.5, ...props}, value);
 const caption = (value, props) => text(value, {fontSize: 11, textColor: "textMuted", ...props});
-const STORE_COLORS = {Epic: "#7C3AED", Steam: "#2563EB", GOG: "#9333EA"};
+const STORE_COLORS = {Epic: "#7C3AED", Steam: "#2563EB", GOG: "#9333EA",
+  "itch.io": "#FA5C5C", "微软商店": "#00A4EF", IndieGala: "#E8590C",
+  Stove: "#12B886", "DRM-Free": "#868E96", PC: "#868E96"};
 
 function refreshButton() {
   const onClick = () => { void run(); };
@@ -339,7 +368,7 @@ export default {
           : null,
         s.errors.length ? caption(s.errors.join("；"), {textColor: "danger"}) : null,
         h("Divider", {orientation: "horizontal"}),
-        caption("点击游戏打开领取页 · Epic 官方接口 + GamerPower · " + intervalLabel())),
+        caption("点击游戏打开领取页 · Epic 官方接口 + GamerPower 多平台 · " + intervalLabel())),
     };
   },
 };

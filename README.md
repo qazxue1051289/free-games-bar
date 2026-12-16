@@ -1,7 +1,7 @@
 # Free Games · 免费游戏
 
-[Metrix.Bar](https://metrix.bar/) 菜单栏免费游戏看板：Epic 每周免费游戏、
-Steam 限免、GOG 赠送游戏一处看全，带原价和领取截止时间，不再错过白嫖。
+[Metrix.Bar](https://metrix.bar/) 菜单栏免费游戏看板：Epic、Steam、GOG、itch.io、微软商店、
+IndieGala 等多平台限免游戏一处看全，带原价和领取截止时间，不再错过白嫖。
 只提醒不自动领取，点击游戏打开领取页。
 
 | 浅色 | 深色 |
@@ -10,11 +10,15 @@ Steam 限免、GOG 赠送游戏一处看全，带原价和领取截止时间，�
 
 - 菜单栏显示 `免费游戏 5`，即当前可领数量；有游戏 24 小时内截止时
   菜单栏给出提醒，悬停看详情。
-- 面板按截止时间从近到远列出每个游戏：商店（Epic / Steam / GOG）、
+- 面板按截止时间从近到远列出每个游戏：商店（Epic / Steam / GOG / itch.io / 微软商店 / IndieGala 等）、
   原价、截止时间（本机时区）、剩余时长；24 小时内截止的圆点和
   剩余时间标红。底部显示 Epic 即将免费的游戏预告。
 - 点击游戏直达领取页，在商店登录点领取即可。
 - 刷新间隔可选（手动 / 1 / 6 / 12 / 24 小时，默认 6 小时），不用账号不用 Key。
+
+**v1.0.6**：数据源扩到多平台——GamerPower 一次拉全部 PC 平台，新增 itch.io、微软商店、IndieGala、Stove、DRM-Free 等（此前只 Steam/GOG/Epic 补充）；列表标商店，纯手机/VR 条目不收，去重与过期过滤不变。
+
+**v1.0.5**：窗口模式声明补齐（置顶/关闭按钮）；点击游戏跳领取页修复（补 shell 权限声明）。
 
 **v1.0.4**：新图标（紫底白手柄圆角方形）；刷新按钮加大；刷新间隔可选（手动 / 1 / 6 / 12 / 24 小时，默认 6 小时，记住选择）。
 
@@ -43,8 +47,8 @@ Steam 限免、GOG 赠送游戏一处看全，带原价和领取截止时间，�
 
 - **Epic**：Epic 商店官方 `freeGamesPromotions` 接口（每周免费、
   准确的领取时间窗和即将免费预告）。
-- **Steam / GOG**（及 Epic 额外赠送）：免费的
-  [GamerPower API](https://www.gamerpower.com/api-read)，与 Epic
+- **多平台**（Steam / GOG / itch.io / 微软商店 / IndieGala 等）：免费的
+  [GamerPower API](https://www.gamerpower.com/api-read) 一次拉全部 PC 平台，与 Epic
   官方数据去重合并；原价以 GamerPower 标注为准。
 
 ## 注意事项
@@ -68,7 +72,8 @@ MIT
 # Free Games (English)
 
 A [Metrix.Bar](https://metrix.bar/) menu-bar dashboard for free games you
-can keep: Epic weekly freebies, Steam limited-time freebies and GOG
+can keep: giveaways across Epic, Steam, GOG, itch.io, Microsoft Store,
+IndieGala and other PC stores
 giveaways in one place, with original prices and claim deadlines so you
 never miss one. Reminder only — click a game to open its claim page.
 
@@ -78,8 +83,8 @@ never miss one. Reminder only — click a game to open its claim page.
 
 - Menu bar shows `免费游戏 5` — how many games are claimable right now —
   and warns when one ends within 24 hours.
-- Panel lists games by deadline, soonest first: store (Epic / Steam /
-  GOG), original price, deadline in your local time, and time left.
+- Panel lists games by deadline, soonest first: store (Epic / Steam / GOG / itch.io /
+  Microsoft Store / IndieGala and more), original price, deadline in your local time, and time left.
   Games ending within 24 hours get a red dot and red countdown.
   Upcoming Epic freebies are previewed at the bottom.
 - Click a game to open its claim page in your browser.
@@ -117,9 +122,10 @@ access, no data collection.
 
 - **Epic**: the official Epic Games Store `freeGamesPromotions` feed
   (weekly free games, exact claim windows, upcoming preview).
-- **Steam / GOG** (and extra Epic giveaways): the free
-  [GamerPower API](https://www.gamerpower.com/api-read), deduplicated
-  against the Epic feed; original prices come from GamerPower.
+- **All other stores** (Steam / GOG / itch.io / Microsoft Store /
+  IndieGala …): the free [GamerPower API](https://www.gamerpower.com/api-read)
+  in one all-platforms call, deduplicated against the Epic feed;
+  original prices come from GamerPower. Mobile-only/VR entries skipped.
 
 ## Notes
 
